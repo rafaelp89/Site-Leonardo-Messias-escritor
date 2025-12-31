@@ -2,7 +2,7 @@
 
 Este projeto consiste no desenvolvimento de um website institucional completo para o escritor **Leonardo Messias**. O objetivo foi criar uma presença digital marcante, profissional e imersiva, refletindo a autoridade e o estilo literário do autor.
 
-🔗 **Acesse o projeto:** [Site Leonardo Messias - GitHub](https://leonardoescritor.netlify.app)
+🔗 **Acesse o projeto:** [Site Leonardo Messias](https://leonardoescritor.netlify.app)
 
 ---
 
