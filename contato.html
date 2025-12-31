@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato | Leonardo Messias</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           ESTILOS GERAIS (DARK THEME - AUTHORITY)
+           ========================================= */
+        :root {
+            --bg-dark: #0f0f0f;
+            --bg-card: #1a1a1a;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --accent-gold: #c9a063;
+            --nav-bg: #0f0f0f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: var(--text-primary); 
+            line-height: 1.6; 
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: color 0.3s ease; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* HEADER */
+        header { 
+            background-color: var(--nav-bg); 
+            padding: 20px 0; 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000; 
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        nav { display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
+        
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            color: #fff;
+        }
+        .logo span { color: var(--accent-gold); }
+
+        .nav-links { list-style: none; display: flex; gap: 30px; }
+        
+        .nav-links li a { 
+            font-size: 0.9rem; 
+            text-transform: uppercase; 
+            font-weight: 500; 
+            position: relative;
+            color: var(--text-primary);
+        }
+        .nav-links li a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: var(--accent-gold); transition: width 0.3s ease; }
+        .nav-links li a:hover::after { width: 100%; }
+        .nav-links li a:hover { color: var(--accent-gold); }
+
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; color: #fff; }
+
+        /* Animação Desktop */
+        @media (min-width: 769px) {
+            nav { position: relative; }
+            .nav-links { position: absolute; right: 0; top: 50%; transform: translateY(-50%); transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1); }
+            /* Apenas estilo scroll sem mover links */
+            header.scrolled { 
+                box-shadow: 0 5px 20px rgba(0,0,0,0.5); 
+                background-color: rgba(15, 15, 15, 0.95);
+                backdrop-filter: blur(10px);
+            }
+        }
+
+        /* Centraliza nav apenas em telas maiores */
+        @media (min-width: 1100px) {
+            header.scrolled .nav-links { right: 50%; transform: translate(50%, -50%); }
+        }
+
+        /* Botão Voltar ao Topo */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-gold);
+            color: #000;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 1rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 50px;
+        }
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+            bottom: 40px; /* Pequeno efeito de elevação */
+        }
+        #backToTop:hover {
+            background-color: #fff;
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        /* FOOTER */
+        footer { background-color: #050505; color: var(--text-secondary); padding: 60px 0 20px; border-top: 1px solid #222; margin-top: 50px;}
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: #fff; margin-bottom: 20px; font-size: 1.2rem; text-transform: uppercase; border-left: 3px solid var(--accent-gold); padding-left: 10px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a:hover { color: var(--accent-gold); }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a { width: 40px; height: 40px; background: #1a1a1a; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.3s; color: #fff; border: 1px solid #333; }
+        .social-links a:hover { background: var(--accent-gold); color: #000; border-color: var(--accent-gold); }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid #1a1a1a; font-size: 0.9rem; }
+
+        /* =========================================
+           ESTILOS PÁGINA CONTATO (DARK)
+           ========================================= */
+        .page-header {
+            padding-top: 150px;
+            padding-bottom: 80px;
+            text-align: center;
+            background-image: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.9)), url('https://images.pexels.com/photos/326576/pexels-photo-326576.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid #222;
+            color: #fff;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+        }
+
+        .contact-section {
+            padding: 80px 0;
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+
+        .contact-info {
+            flex: 1;
+            padding: 40px;
+            background-color: var(--bg-card);
+            color: #fff;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid #333;
+        }
+
+        .contact-info h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+            color: var(--accent-gold);
+        }
+
+        .contact-info p {
+            margin-bottom: 30px;
+            opacity: 0.9;
+            color: var(--text-secondary);
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #25D366; /* Verde WhatsApp */
+            color: #fff;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.2);
+            transition: all 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            background-color: #20bd5a;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .contact-form {
+            flex: 1.5;
+            background-color: var(--bg-card); /* Dark Background */
+            padding: 40px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: #0f0f0f; /* Mais escuro que o card */
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 2px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-gold);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-gold-hover);
+            box-shadow: 0 0 15px rgba(201, 160, 99, 0.3);
+        }
+
+        /* Responsividade Específica */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            
+            .contact-section {
+                flex-direction: column;
+            }
+
+            .contact-info, .contact-form {
+                width: 100%;
+                padding: 25px; /* Reduzi o padding para dar mais espaço no mobile */
+            }
+
+            .contact-info h2 {
+                font-size: 1.5rem; /* Título um pouco menor */
+            }
+
+            .whatsapp-btn {
+                width: 100%; /* Botão largura total para facilitar o toque */
+                padding: 15px 10px; /* Menos padding lateral */
+                font-size: 0.95rem; /* Fonte ajustada para não quebrar linha */
+                white-space: nowrap; /* Força ficar em uma linha */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <a href="index.html">Leonardo Messias</a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="sobre.html">Sobre o Autor</a></li>
+                    <li><a href="livros.html">Livros</a></li>
+                    <li><a href="contos.html">Contos</a></li>
+                    <li><a href="contato.html" style="color: #c9a063;">Contato</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HEADER PAGE -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Fale Comigo</h1>
+            <p>Dúvidas, convites para eventos ou apenas para dizer olá.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <div class="container">
+        <section class="contact-section">
+            <div class="contact-info">
+                <h2>Vamos conversar?</h2>
+                <p>Estou sempre aberto a novas ideias, parcerias literárias ou conversas sobre o universo da escrita. Sinta-se à vontade para enviar uma mensagem.</p>
+                
+                <div style="margin-top: 30px;">
+                    <a href="https://wa.me/5511999999999" target="_blank" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> Chamar no WhatsApp
+                    </a>
+                </div>
+
+                <div style="margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px;">
+                    <p><i class="fas fa-envelope" style="margin-right: 10px; color: #c9a063;"></i> contato@leonardomessias.com</p>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: #c9a063;"></i> São Paulo, SP - Brasil</p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form action="#" onsubmit="alert('Mensagem enviada com sucesso! (Simulação)'); return false;">
+                    <div class="form-group">
+                        <label for="name">Seu Nome</label>
+                        <input type="text" id="name" placeholder="Digite seu nome completo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Seu E-mail</label>
+                        <input type="email" id="email" placeholder="Digite seu melhor e-mail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Mensagem</label>
+                        <textarea id="message" rows="6" placeholder="Escreva sua mensagem aqui..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="enviarBtn">Enviar Mensagem</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Leonardo Messias</h4>
+                    <p>Escritor, sonhador e contador de histórias. Acompanhe meu trabalho nas redes sociais e fique por dentro dos lançamentos.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="livros.html">Livros</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Todos os direitos reservados a Leonardo Messias.</p>
+                <p style="font-size: 0.8rem; margin-top: 5px; color: #666;">Desenvolvido por Rafael Pereira | Digital Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Topo -->
+    <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-arrow-up"></i> Topo
+    </button>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Menu Mobile Scripts
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.backgroundColor = '#0f0f0f';
+                navLinks.style.padding = '20px';
+                navLinks.style.boxShadow = '0 5px 10px rgba(0,0,0,0.5)';
+            }
+        });
+        
+        // Responsividade do Menu Hamburger (Resize fix)
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 769) {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'row';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '50%';
+                navLinks.style.width = 'auto';
+                navLinks.style.backgroundColor = 'transparent';
+                navLinks.style.padding = '0';
+                navLinks.style.boxShadow = 'none';
+            } else {
+                navLinks.style.display = 'none';
+            }
+        });
+
+        // Simples animação no botão enviar
+        const btn = document.getElementById('enviarBtn');
+        if(btn) {
+            btn.addEventListener('mouseenter', () => {
+                btn.innerHTML = 'Enviar agora <i class="fas fa-paper-plane" style="margin-left: 5px;"></i>';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.innerHTML = 'Enviar Mensagem';
+            });
+        }
+
+        // Animação Header Scroll (Desktop)
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Back to Top Visibility
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

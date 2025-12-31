@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Leonardo Messias</title>
+    
+    <!-- Fonte Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           ESTILOS GERAIS (DARK THEME - AUTHORITY)
+           ========================================= */
+        
+        /* Variáveis de Cor */
+        :root {
+            --bg-dark: #0f0f0f;
+            --bg-card: #1a1a1a;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --accent-gold: #c9a063;
+            --nav-bg: #0f0f0f;
+        }
+
+        /* Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: var(--text-primary); 
+            line-height: 1.8; 
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: color 0.3s ease; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* HEADER */
+        header { 
+            background-color: var(--nav-bg); 
+            padding: 20px 0; 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000; 
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        nav { display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
+        
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            color: #fff;
+        }
+        .logo span { color: var(--accent-gold); }
+
+        .nav-links { list-style: none; display: flex; gap: 30px; }
+        
+        .nav-links li a { 
+            font-size: 0.9rem; 
+            text-transform: uppercase; 
+            font-weight: 500; 
+            position: relative;
+            color: var(--text-primary);
+        }
+        
+        .nav-links li a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: var(--accent-gold); transition: width 0.3s ease; }
+        .nav-links li a:hover::after { width: 100%; }
+        .nav-links li a:hover { color: var(--accent-gold); }
+
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; color: #fff; }
+
+        /* Animação Links Desktop */
+        @media (min-width: 769px) {
+            nav { position: relative; }
+            .nav-links {
+                position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+                transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            }
+            /* Apenas estilo scroll sem mover links */
+            header.scrolled { 
+                box-shadow: 0 5px 20px rgba(0,0,0,0.5); 
+                background-color: rgba(15, 15, 15, 0.95);
+                backdrop-filter: blur(10px);
+            }
+        }
+
+        /* Centraliza nav apenas em telas maiores */
+        @media (min-width: 1100px) {
+            header.scrolled .nav-links { right: 50%; transform: translate(50%, -50%); }
+        }
+
+        /* Botão Voltar ao Topo */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-gold);
+            color: #000;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 1rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 50px;
+        }
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+            bottom: 40px; /* Pequeno efeito de elevação */
+        }
+        #backToTop:hover {
+            background-color: #fff;
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        /* FOOTER */
+        footer { background-color: #050505; color: var(--text-secondary); padding: 60px 0 20px; border-top: 1px solid #222; margin-top: 50px;}
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        
+        .footer-col h4 { 
+            color: #fff; 
+            margin-bottom: 20px; 
+            font-size: 1.2rem; 
+            text-transform: uppercase; 
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 10px;
+        }
+        
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a:hover { color: var(--accent-gold); }
+
+        .social-links { display: flex; gap: 15px; }
+        .social-links a { 
+            width: 40px; height: 40px; background: #1a1a1a; border: 1px solid #333;
+            display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.3s; color: #fff;
+        }
+        .social-links a:hover { background: var(--accent-gold); color: #000; border-color: var(--accent-gold); }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid #1a1a1a; font-size: 0.9rem; }
+
+        /* =========================================
+           ESTILOS ESPECÍFICOS: SOBRE (DARK)
+           ========================================= */
+        
+        .page-header {
+            padding-top: 150px;
+            padding-bottom: 80px;
+            text-align: center;
+            background-image: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.9)), url('https://images.pexels.com/photos/3747482/pexels-photo-3747482.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid #222;
+            color: #fff;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+        }
+
+        /* TIMELINE DARK STYLE */
+        .story-section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        /* Linha central vertical */
+        .story-section::before {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; left: 50%; width: 2px;
+            background-color: #333; /* Linha mais discreta */
+            transform: translateX(-50%);
+        }
+
+        .story-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 100px;
+            position: relative;
+        }
+
+        /* Bolinha na linha do tempo */
+        .story-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px; height: 20px;
+            background-color: var(--accent-gold); /* Dourado */
+            border-radius: 50%;
+            z-index: 2;
+            border: 4px solid var(--bg-dark); /* Borda da cor do fundo */
+            box-shadow: 0 0 10px rgba(201, 160, 99, 0.4);
+        }
+
+        .story-content {
+            width: 45%; 
+            padding: 20px;
+        }
+        
+        .row-left .text-side { text-align: right; padding-right: 50px; }
+        .row-left .img-side { padding-left: 50px; }
+        
+        .row-right .img-side { padding-right: 50px; text-align: right; }
+        .row-right .text-side { text-align: left; padding-left: 50px; }
+
+        /* Estilo do Texto */
+        .story-text h3 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .story-text p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        /* Estilo da Imagem (Polaroid Dark + Fita) */
+        .photo-frame {
+            position: relative;
+            display: inline-block;
+            background: #1a1a1a; /* Frame escuro */
+            padding: 15px 15px 50px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: rotate(-2deg);
+            transition: transform 0.3s, border-color 0.3s;
+            border: 1px solid #333;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+            z-index: 10;
+            border-color: var(--accent-gold);
+        }
+
+        .photo-frame img {
+            max-width: 100%;
+            width: 350px;
+            height: auto;
+            display: block;
+            filter: grayscale(100%) contrast(110%);
+            border-radius: 2px;
+        }
+
+        /* Efeito Tape (Fita Adesiva Dark) */
+        .tape {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 35px;
+            background-color: rgba(255, 255, 255, 0.1); /* Translúcido no escuro */
+            border-left: 2px dotted rgba(255,255,255,0.05);
+            border-right: 2px dotted rgba(255,255,255,0.05);
+            backdrop-filter: blur(2px);
+            z-index: 5;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+
+            .story-section::before { left: 20px; }
+            .story-dot { left: 20px; }
+            .story-row { flex-direction: column; margin-bottom: 60px; }
+            
+            .story-content {
+                width: 100%;
+                padding-left: 50px !important;
+                padding-right: 0 !important;
+                text-align: left !important;
+                margin-bottom: 30px;
+            }
+
+            .img-side { order: -1; }
+            .photo-frame { transform: rotate(0); margin-bottom: 20px; }
+            .row-right .img-side { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <a href="index.html">Leonardo Messias</a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="sobre.html" style="color: #c9a063;">Sobre o Autor</a></li>
+                    <li><a href="livros.html">Livros</a></li>
+                    <li><a href="contos.html">Contos</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CABEÇALHO DA PÁGINA -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Trajetória de Vida</h1>
+            <p>Conheça a história real por trás das páginas de ficção.</p>
+        </div>
+    </section>
+
+    <!-- SESSÃO DE HISTÓRIA (TIMELINE) -->
+    <section class="story-section">
+        <div class="container pl-0 pr-0"> <!-- container fluido no conteudo -->
+            
+            <!-- CAPÍTULO 1: INFÂNCIA (Texto Esq | Imagem Dir) -->
+            <div class="story-row row-left">
+                <div class="story-dot"></div>
+                
+                <div class="story-content text-side">
+                    <div class="story-text">
+                        <h3>O Início da Jornada</h3>
+                        <p>Escrever livros é uma fascinação que me acompanha desde a escola primária. Foi lá, entre cadernos pautados e lápis de cor, que descobri que podia criar mundos inteiros sem sair da cadeira.</p>
+                        <br>
+                        <p>Lembro-me vivamente de ler Agatha Christie e ficar maravilhado com os mistérios de "Morte no Nilo". Eu flertava com a poesia e o romance, histórias e mistérios, sempre com um sonho teimoso: tornar-me escritor.</p>
+                        <br>
+                        <p>Naquela época, a biblioteca da cidade era meu refúgio e meu parque de diversões favorito.</p>
+                    </div>
+                </div>
+
+                <div class="story-content img-side">
+                    <div class="photo-frame">
+                        <div class="tape"></div>
+                        <!-- Foto Fictícia: Criança lendo ou antiga -->
+                        <img src="https://images.pexels.com/photos/159866/books-book-pages-read-literature-159866.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Infância Lendo">
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAPÍTULO 2: JUVENTUDE (Imagem Esq | Texto Dir) -->
+            <div class="story-row row-right">
+                <div class="story-dot"></div>
+                
+                <div class="story-content img-side">
+                    <div class="photo-frame" style="transform: rotate(2deg);">
+                        <div class="tape"></div>
+                        <!-- Foto Fictícia: Jovem estudando ou na faculdade -->
+                        <img src="https://images.pexels.com/photos/1438081/pexels-photo-1438081.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Faculdade e Estudos">
+                    </div>
+                </div>
+
+                <div class="story-content text-side">
+                    <div class="story-text">
+                        <h3>A Descoberta da Vocação</h3>
+                        <p>Escrever sempre foi natural, a mais perfeita forma de me comunicar. Com o tempo, transformou-se em um ato necessário. Entrei na Universidade de Engenharia Civil apenas para descobrir que minha paixão estava longe dos cálculos.</p>
+                        <br>
+                        <p>Abandonei o curso no segundo ano e fiz novo vestibular para Letras. Foi uma decisão difícil, mas libertadora. Terminei a Faculdade de Jornalismo na Universidade Federal e, ainda no segundo ano, comecei a trabalhar no jornal local, cobrindo cultura e eventos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAPÍTULO 3: CARREIRA (Texto Esq | Imagem Dir) -->
+            <div class="story-row row-left">
+                <div class="story-dot"></div>
+                
+                <div class="story-content text-side">
+                    <div class="story-text">
+                        <h3>Os Primeiros Passos Profissionais</h3>
+                        <p>Logo fui convidado a trabalhar no jornal Correio de Notícias. Alguns meses se passaram na redação geral, até que ganhei minha coluna própria. Um espaço onde eu podia publicar os textos e as fotos que bem quisesse.</p>
+                        <br>
+                        <p>Foi um tempo divertido que me deu o prazer da liberdade de escrever e fotografar para uma publicação que alcançava milhares de pessoas. Foi ali que entendi o poder de conectar pessoas através das palavras.</p>
+                    </div>
+                </div>
+
+                <div class="story-content img-side">
+                    <div class="photo-frame" style="transform: rotate(-1deg);">
+                        <div class="tape"></div>
+                        <!-- Foto Fictícia: Escritório antigo ou máquina de escrever -->
+                        <img src="https://images.pexels.com/photos/4057663/pexels-photo-4057663.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Redação de Jornal">
+                    </div>
+                </div>
+            </div>
+
+             <!-- CAPÍTULO 4: ATUALIDADE (Imagem Esq | Texto Dir) -->
+             <div class="story-row row-right">
+                <div class="story-dot"></div>
+                
+                <div class="story-content img-side">
+                    <div class="photo-frame" style="transform: rotate(1deg);">
+                        <div class="tape"></div>
+                        <!-- Foto Fictícia: Autor autografando ou com livros -->
+                        <img src="https://images.pexels.com/photos/634021/pexels-photo-634021.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Leonardo Hoje">
+                    </div>
+                </div>
+
+                <div class="story-content text-side">
+                    <div class="story-text">
+                        <h3>Uma Vida Dedicada à Escrita</h3>
+                        <p>Hoje, com mais de dez livros publicados e diversos prêmios, olho para trás e vejo que cada passo, cada desvio do caminho, contribuiu para a minha voz como autor.</p>
+                        <br>
+                        <p>Seja criando ficção científica ou romances históricos, meu objetivo permanece o mesmo daquele garoto na biblioteca: transportar o leitor para outro lugar, nem que seja por algumas páginas. E a jornada está apenas começando.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Leonardo Messias</h4>
+                    <p>Escritor, sonhador e contador de histórias. Acompanhe meu trabalho nas redes sociais e fique por dentro dos lançamentos.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="livros.html">Livros</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Todos os direitos reservados a Leonardo Messias.</p>
+                <p style="font-size: 0.8rem; margin-top: 5px; color: #666;">Desenvolvido por Rafael Pereira | Digital Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Topo -->
+    <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-arrow-up"></i> Topo
+    </button>
+
+    <script>
+        // Menu Mobile
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.backgroundColor = '#0f0f0f'; /* Corrigido fundo mobile para dark */
+                navLinks.style.padding = '20px';
+                navLinks.style.boxShadow = '0 5px 10px rgba(0,0,0,0.5)';
+            }
+        });
+
+        // Responsividade do Menu Hamburger (Resize fix)
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 769) {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'row';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '50%';
+                navLinks.style.width = 'auto';
+                navLinks.style.backgroundColor = 'transparent';
+                navLinks.style.padding = '0';
+                navLinks.style.boxShadow = 'none';
+            } else {
+                navLinks.style.display = 'none';
+            }
+        });
+
+        // Animação Header Scroll (Desktop)
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Back to Top Visibility
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
